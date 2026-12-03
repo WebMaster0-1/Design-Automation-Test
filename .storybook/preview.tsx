@@ -2,10 +2,40 @@
 import { BrowserRouter } from 'react-router-dom';
 import type { Preview } from '@storybook/react'
 import '../src/tokens.css'
+import { setColorMode } from '../src/foundations/theme'
 
 
 const preview: Preview = {
+  // Colour mode switch (toolbar). Sets data-theme on <html>, which tokens.css
+  // reads: [data-theme="dark"] mirrors the Figma "Color" collection's Dark mode.
+  globalTypes: {
+    theme: {
+      description: 'Colour mode',
+      toolbar: {
+        title: 'Theme',
+        icon: 'mirror',
+        items: [
+          { value: 'light', title: 'Light', icon: 'sun' },
+          { value: 'dark', title: 'Dark', icon: 'moon' },
+        ],
+        dynamicTitle: true,
+      },
+    },
+  },
+  initialGlobals: { theme: 'light' },
   decorators: [
+    (Story, context) => {
+      const dark = context.globals.theme === 'dark';
+      // Crossfades when the toolbar changes the mode; instant on first load.
+      // Light keeps Storybook's default canvas; dark paints the page background token.
+      setColorMode(dark ? 'dark' : 'light', {
+        animate: document.documentElement.hasAttribute('data-theme'),
+        onUpdate: () => {
+          document.body.style.backgroundColor = dark ? 'var(--color-neutral-50)' : '';
+        },
+      });
+      return <Story />;
+    },
     (Story) => (
       <BrowserRouter basename={import.meta.env.VITE_APP_URL}>
         <Story />

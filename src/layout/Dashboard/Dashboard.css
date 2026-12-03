@@ -72,7 +72,8 @@
 
 .fmdqui-dashboard-layout .fmdqui-dashboard-layout__badge-wrap .fmdqui-badge,
 .fmdqui-dashboard-layout__portal-badge {
-  border-radius: var(--radius-full, 9999px) !important;
+  /* Hangs from the top edge: square top corners, rounded bottom (Figma 0/0/12/12) */
+  border-radius: 0 0 var(--radius-12, 12px) var(--radius-12, 12px) !important;
   padding: 4px 16px !important;
   height: 28px !important;
   line-height: 20px !important;
@@ -136,7 +137,7 @@
   padding: 8px 12px;
   white-space: nowrap !important;
   flex-shrink: 0 !important;
-  background-color: #FFFFFF !important;
+  background-color: var(--color-neutral-white, #FFFFFF) !important;
   border: 1.5px solid var(--color-primary-600, #034592) !important;
   border-radius: var(--radius-12, 12px) !important;
   color: var(--color-primary-600, #034592) !important;
@@ -164,10 +165,10 @@
   padding: 8px 12px;
   white-space: nowrap !important;
   flex-shrink: 0 !important;
-  background-color: var(--color-primary-700, #1D326D) !important;
+  background-color: var(--color-brand-fill) !important;
   border: none !important;
   border-radius: var(--radius-12, 12px) !important;
-  color: #FFFFFF !important;
+  color: var(--color-on-brand) !important;
   font-family: var(--font-family-primary, 'DM Sans', sans-serif);
   font-size: 14px !important;
   font-weight: 600 !important;
@@ -179,7 +180,7 @@
 }
 
 .fmdqui-dashboard-btn--review-approvals:hover {
-  background-color: var(--color-primary-800, #14234C) !important;
+  background-color: var(--color-inverse-surface-raised) !important;
 }
 
 /* ─── 2. Top Metrics Grid ──────────────────────────────────────────────────── */
@@ -195,7 +196,7 @@
 .fmdqui-dashboard-layout__metrics-grid .fmdqui-metrics-card {
   border-radius: 16px;
   border: 1px solid var(--color-neutral-200, #E4E7EC);
-  background-color: #FFFFFF;
+  background-color: var(--color-neutral-white, #FFFFFF);
   box-shadow: var(--shadow-soft-xsm) !important;
   width: 264px;
   height: 160px;
@@ -231,7 +232,7 @@
   width: 32px;
   height: 32px;
   border-radius: 6px;
-  background-color: #FFFFFF;
+  background-color: var(--color-neutral-white, #FFFFFF);
   border: 1px solid var(--color-neutral-200, #E4E7EC);
   flex-shrink: 0;
 }

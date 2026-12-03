@@ -68,26 +68,28 @@
   background-color: transparent;
 }
 
-/* --- Colors --- */
+/* --- Colors ---
+   Filled badges always use white text (--color-on-brand). Their fills are
+   --color-badge-*-filled, chosen so white passes WCAG AA (4.5:1) in Light and Dark. */
 
 /* Blue */
 .fmdqui-badge--color-blue.fmdqui-badge--type-filled {
-  background-color: var(--color-fmdq-blue);
-  color: var(--color-neutral-white);
+  background-color: var(--color-brand-fill);
+  color: var(--color-on-brand);
 }
 .fmdqui-badge--color-blue.fmdqui-badge--type-accent {
   background-color: var(--color-primary-75);
-  color: var(--color-fmdq-blue);
+  color: var(--color-primary-700, #1D326D);
 }
 .fmdqui-badge--color-blue.fmdqui-badge--type-outline {
-  border-color: var(--color-fmdq-blue);
-  color: var(--color-fmdq-blue);
+  border-color: var(--color-primary-700, #1D326D);
+  color: var(--color-primary-700, #1D326D);
 }
 
 /* Orange */
 .fmdqui-badge--color-orange.fmdqui-badge--type-filled {
-  background-color: var(--color-secondary-400);
-  color: var(--color-neutral-white);
+  background-color: var(--color-badge-orange-filled);
+  color: var(--color-on-brand);
 }
 .fmdqui-badge--color-orange.fmdqui-badge--type-accent {
   background-color: var(--color-secondary-75);
@@ -100,8 +102,8 @@
 
 /* Success */
 .fmdqui-badge--color-success.fmdqui-badge--type-filled {
-  background-color: var(--color-success-400);
-  color: var(--color-neutral-white);
+  background-color: var(--color-badge-success-filled);
+  color: var(--color-on-brand);
 }
 .fmdqui-badge--color-success.fmdqui-badge--type-accent {
   background-color: var(--color-success-75);
@@ -114,8 +116,8 @@
 
 /* Warning */
 .fmdqui-badge--color-warning.fmdqui-badge--type-filled {
-  background-color: var(--color-warning-500);
-  color: var(--color-neutral-white);
+  background-color: var(--color-badge-warning-filled);
+  color: var(--color-on-brand);
 }
 .fmdqui-badge--color-warning.fmdqui-badge--type-accent {
   background-color: var(--color-warning-75);
@@ -128,8 +130,8 @@
 
 /* Error */
 .fmdqui-badge--color-error.fmdqui-badge--type-filled {
-  background-color: var(--color-error-500);
-  color: var(--color-neutral-white);
+  background-color: var(--color-badge-error-filled);
+  color: var(--color-on-brand);
 }
 .fmdqui-badge--color-error.fmdqui-badge--type-accent {
   background-color: var(--color-error-75);
@@ -142,8 +144,8 @@
 
 /* Neutral */
 .fmdqui-badge--color-neutral.fmdqui-badge--type-filled {
-  background-color: var(--color-neutral-900);
-  color: var(--color-neutral-white);
+  background-color: var(--color-badge-neutral-filled);
+  color: var(--color-on-brand);
 }
 .fmdqui-badge--color-neutral.fmdqui-badge--type-accent {
   background-color: var(--color-neutral-200);
@@ -156,8 +158,8 @@
 
 /* Disabled */
 .fmdqui-badge--color-disabled.fmdqui-badge--type-filled {
-  background-color: var(--color-neutral-400);
-  color: var(--color-neutral-50);
+  background-color: var(--color-badge-disabled-filled);
+  color: var(--color-on-brand);
 }
 .fmdqui-badge--color-disabled.fmdqui-badge--type-accent {
   background-color: var(--color-neutral-300);

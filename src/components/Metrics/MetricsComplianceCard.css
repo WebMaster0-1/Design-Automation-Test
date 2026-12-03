@@ -14,7 +14,7 @@
   max-width: 264px;
   height: fit-content;
   padding: 16px;
-  background-color: var(--color-white, #FFFFFF);
+  background-color: var(--color-neutral-white, #FFFFFF);
   border: 1px solid var(--color-neutral-200, #E4E7EC);
   border-radius: var(--radius-12, 12px);
   font-family: var(--font-family-primary, "DM Sans", sans-serif);

@@ -11,6 +11,7 @@ export * from './elements/Logo';
 export * from './elements/Scrollbar';
 export * from './elements/Icon/MiscIcon';
 export * from './foundations/icons';
+export * from './foundations/theme';
 
 // Components
 export * from './components/Textarea';

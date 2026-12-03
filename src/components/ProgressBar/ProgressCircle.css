@@ -36,7 +36,7 @@
   stroke: var(--color-primary-600, #1671D9);
 }
 .fmdqui-progress-circle__fill--navy {
-  stroke: var(--color-fmdq-blue, #1D326D);
+  stroke: var(--color-brand-fill);
 }
 .fmdqui-progress-circle__fill--success {
   stroke: var(--color-success-500, #12B76A);

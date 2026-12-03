@@ -9,6 +9,14 @@
   transition: transform var(--transition-fast, 0.15s ease);
 }
 
+/* Default logo follows the --logo-* tokens: plain in Light, white pill in Dark */
+.fmdqui-logo--default {
+  background-color: var(--logo-surface, transparent);
+  padding: var(--logo-padding, 0);
+  border-radius: var(--logo-radius, 0);
+  box-shadow: var(--logo-shadow, none);
+}
+
 .fmdqui-logo__svg {
   display: block;
   width: auto;
@@ -18,7 +26,7 @@
 
 /* Card Container for Dark Theme Backgrounds (Figma: Property 1=DarkBG) */
 .fmdqui-logo--card {
-  background-color: var(--color-neutral-white, #ffffff);
+  background-color: var(--logo-pill-surface, #FFFFFF);
   border-radius: var(--radius-8, 8px);
   padding: 5px 12px;
   box-shadow: var(--shadow-soft-xxsm, 0px 1.5px 4px -1px rgba(16, 25, 40, 0.07));

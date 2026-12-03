@@ -70,15 +70,15 @@
 
 /* Focused / Selected */
 .fmdqui-btn-group__item--focused {
-  background-color: var(--color-fmdq-blue);
-  border-color: var(--color-fmdq-blue);
-  color: var(--color-neutral-white);
+  background-color: var(--color-brand-fill);
+  border-color: var(--color-brand-fill);
+  color: var(--color-on-brand);
 }
 
 .fmdqui-btn-group__item--focused:hover {
-  background-color: var(--color-fmdq-blue);
-  border-color: var(--color-fmdq-blue);
-  color: var(--color-neutral-white);
+  background-color: var(--color-brand-fill);
+  border-color: var(--color-brand-fill);
+  color: var(--color-on-brand);
 }
 
 /* Disabled */

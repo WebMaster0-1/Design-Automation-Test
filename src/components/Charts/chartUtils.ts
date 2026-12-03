@@ -207,11 +207,11 @@ export type MultiSeriesInterval = 'quarter-hour' | 'hourly';
 export type MultiSeriesSize = 'default' | 'wide';
 
 export const MULTI_SERIES_COLORS: Record<MultiSeriesColor, string> = {
-  '1': '#6C299E', // Purple
-  '2': '#ED2885', // Pink
-  '3': '#3D89DF', // Blue
-  '4': '#F56630', // Orange
-  '5': '#A77FC5', // Lavender
+  '1': 'var(--color-chart-series-purple, #6C299E)',
+  '2': 'var(--color-chart-series-pink, #ED2885)',
+  '3': 'var(--color-chart-series-blue, #3D89DF)',
+  '4': 'var(--color-chart-series-orange, #F56630)',
+  '5': 'var(--color-chart-series-lavender, #A77FC5)',
   '6': 'var(--color-secondary-500, #CC9933)', // FMDQ Gold
 };
 

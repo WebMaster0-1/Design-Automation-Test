@@ -1046,6 +1046,14 @@
   gap: 2px;
 }
 
+.fmdqui-sidebar-account-menu__item--toggle {
+  padding-right: 10px;
+}
+
+.fmdqui-sidebar-account-menu__item--toggle .fmdqui-toggle {
+  pointer-events: none;
+}
+
 .fmdqui-sidebar-account-menu__item {
   display: flex;
   align-items: center;

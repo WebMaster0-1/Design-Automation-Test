@@ -72,8 +72,8 @@
 
 /* Active tab badge: dark navy (#012657 / Primary/800) with white text matching Figma Image 3 */
 .fmdqui-notification-panel__tab.fmdqui-tab--active .fmdqui-badge {
-  background-color: var(--color-primary-800, #012657) !important;
-  color: var(--color-neutral-white, #FFFFFF) !important;
+  background-color: var(--color-inverse-surface-raised) !important;
+  color: var(--color-on-brand) !important;
 }
 
 /* Inactive tab badge: light grey (#F0F2F5 / Neutral/100) with dark grey text matching Figma Image 3 */

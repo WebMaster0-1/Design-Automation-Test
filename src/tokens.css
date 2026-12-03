@@ -28,14 +28,15 @@
   --color-secondary-400: #F3A218;
   --color-secondary-450: #DD900D;
   --color-secondary-500: #CC9933;
-  --color-secondary-600: #A17827;
-  --color-secondary-700: #8A6722;
-  --color-secondary-800: #5C4416;
-  --color-secondary-900: #33260C;
+  --color-secondary-600: #AD6F07;
+  --color-secondary-700: #865503;
+  --color-secondary-800: #664101;
+  --color-secondary-900: #523300;
 
   /* ── Neutral ── */
   --color-neutral-white: #FFFFFF;
   --color-neutral-50: #F9FAFB;
+  --color-neutral-75: #F7F9FC;
   --color-neutral-100: #F0F2F5;
   --color-neutral-200: #E4E7EC;
   --color-neutral-300: #D0D5DD;
@@ -58,20 +59,33 @@
   --color-success-600: #04802E;
   --color-success-700: #036B26;
   --color-success-800: #015B20;
-  --color-success-900: #04172B;
+  --color-success-900: #004617;
 
   /* ── Warning ── */
   --color-warning-50: #FFECE5;
   --color-warning-75: #FCD2C2;
-  --color-warning-500: #F56630;
+  --color-warning-100: #FCB59A;
+  --color-warning-200: #FA9874;
+  --color-warning-300: #F77A4A;
+  --color-warning-400: #F56630;
+  --color-warning-500: #EB5017;
+  --color-warning-600: #CC400C;
   --color-warning-700: #AD3307;
+  --color-warning-800: #8F2802;
+  --color-warning-900: #711E00;
 
   /* ── Error ── */
   --color-error-50: #FBEAE9;
   --color-error-75: #F2BCBA;
+  --color-error-100: #EB9B98;
+  --color-error-200: #E26E6A;
   --color-error-300: #DD524D;
-  --color-error-500: #D42620;
+  --color-error-400: #D42620;
+  --color-error-500: #CB1A14;
+  --color-error-600: #BA110B;
   --color-error-700: #9E0A05;
+  --color-error-800: #800501;
+  --color-error-900: #591000;
 
   /* Gradients */
   --gradient-primary-lg: linear-gradient(180deg, #ffd859 0%, #ff8a00 100%);
@@ -230,6 +244,12 @@
   --color-chart-green: #60B527;               /* Legends 6240:33124, slot 4 */
   --color-chart-navy: #022859;                /* Legends 6240:33124, slot 5 */
   --color-chart-pink: #EE46BC;                /* Legends 6240:33124, slot 6 */
+  /* Multi-series line chart (Figma 11041:684273) */
+  --color-chart-series-purple: #6C299E;
+  --color-chart-series-pink: #ED2885;
+  --color-chart-series-blue: #3D89DF;
+  --color-chart-series-orange: #F56630;
+  --color-chart-series-lavender: #A77FC5;
   --color-chart-band: #F7F9FC;                /* Radar 6256:41865, alternating ring fill */
   --color-chart-value-label: #4E5969;         /* Legend & Values 6248:37098, label */
   --color-chart-value-figure: #1D2129;        /* Legend & Values 6248:37098, figure */
@@ -248,6 +268,32 @@
 
   /* ── Sidebar contrast shadow (Figma: Sidebar node 3167:145002, boolean "has shadow") ── */
   --shadow-sidebar-contrast: 0px 0px 220px -35px rgba(223, 174, 77, 0.5);
+
+
+  /* ── Role tokens (dark mode ready) ──
+     Mirror the Figma "Color" collection, group Role/ and Effect/. Use these instead of
+     the scales when a colour does a job that must survive the mode switch. */
+  --color-brand-fill: var(--color-primary-700);
+  --color-brand-fill-hover: var(--color-primary-800);
+  --color-brand-fill-pressed: var(--color-primary-900);
+  --color-on-brand: #FFFFFF;
+  --color-inverse-surface: var(--color-primary-900);
+  --color-inverse-surface-raised: var(--color-primary-800);
+
+  /* Filled badge fills: white label passes 4.5:1 in both modes (Figma Badge/* filled) */
+  --color-badge-orange-filled: var(--color-secondary-700);
+  --color-badge-success-filled: var(--color-success-600);
+  --color-badge-warning-filled: var(--color-warning-600);
+  --color-badge-error-filled: var(--color-error-400);
+  --color-badge-neutral-filled: var(--color-neutral-900);
+  --color-badge-disabled-filled: var(--color-neutral-400);
+
+  /* Logo surface: plain in Light; the white pill (Figma fmdq-logo DarkBG) in Dark */
+  --logo-pill-surface: #FFFFFF;
+  --logo-surface: transparent;
+  --logo-padding: 0px;
+  --logo-radius: 0px;
+  --logo-shadow: none;
 
   /* ── Semantic Color Aliases ── */
   --color-primary-default: var(--color-primary-600);
@@ -277,6 +323,226 @@
   /* ── Icons ── */
   --icon-ai-stars-linear: url("data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBjbGlwLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik04LjAyMzczIDIuNDU4NjJDNy4zNzU0NiAwLjUxMzc5MSA0LjYyNDU0IDAuNTEzNzkzIDMuOTc2MjcgMi40NTg2MkMzLjczNzQyIDMuMTc1MTYgMy4xNzUxNiAzLjczNzQyIDIuNDU4NjIgMy45NzYyN0MwLjUxMzc5MiA0LjYyNDU0IDAuNTEzNzkyIDcuMzc1NDYgMi40NTg2MiA4LjAyMzczQzMuMTc1MTYgOC4yNjI1OCAzLjczNzQyIDguODI0ODQgMy45NzYyNyA5LjU0MTM4QzQuNjI0NTQgMTEuNDg2MiA3LjM3NTQ2IDExLjQ4NjIgOC4wMjM3MyA5LjU0MTM4QzguMjYyNTggOC44MjQ4NCA4LjgyNDg0IDguMjYyNTggOS41NDEzOCA4LjAyMzczQzExLjQ4NjIgNy4zNzU0NiAxMS40ODYyIDQuNjI0NTQgOS41NDEzOCAzLjk3NjI3QzguODI0ODQgMy43Mzc0MiA4LjI2MjU4IDMuMTc1MTYgOC4wMjM3MyAyLjQ1ODYyWk01Ljg3MzYzIDMuMDkxMDhDNS44ODk3NCAzLjA0Mjc2IDUuOTA4NTIgMy4wMjg0NiA1LjkxODI2IDMuMDIxODdDNS45MzQxOSAzLjAxMTA5IDUuOTYyNDEgMyA2IDNDNi4wMzc1OSAzIDYuMDY1ODEgMy4wMTEwOSA2LjA4MTc0IDMuMDIxODdDNi4wOTE0OCAzLjAyODQ2IDYuMTEwMjYgMy4wNDI3NiA2LjEyNjM3IDMuMDkxMDhDNi41NjQyOCA0LjQwNDgyIDcuNTk1MTggNS40MzU3MiA4LjkwODkyIDUuODczNjNDOC45NTcyNCA1Ljg4OTc0IDguOTcxNTQgNS45MDg1MiA4Ljk3ODEzIDUuOTE4MjZDOC45ODg5MSA1LjkzNDE5IDkgNS45NjI0MSA5IDZDOSA2LjAzNzU5IDguOTg4OTEgNi4wNjU4MSA4Ljk3ODEzIDYuMDgxNzRDOC45NzE1NCA2LjA5MTQ4IDguOTU3MjQgNi4xMTAyNiA4LjkwODkyIDYuMTI2MzdDNy41OTUxOCA2LjU2NDI4IDYuNTY0MjggNy41OTUxOCA2LjEyNjM3IDguOTA4OTJDNi4xMTAyNiA4Ljk1NzI0IDYuMDkxNDggOC45NzE1NCA2LjA4MTc0IDguOTc4MTNDNi4wNjU4MSA4Ljk4ODkxIDYuMDM3NTkgOSA2IDlDNS45NjI0MSA5IDUuOTM0MTkgOC45ODg5MSA1LjkxODI2IDguOTc4MTNDNS45MDg1MiA4Ljk3MTU0IDUuODg5NzQgOC45NTcyNCA1Ljg3MzYzIDguOTA4OTJDNS40MzU3MiA3LjU5NTE4IDQuNDA0ODIgNi41NjQyOCAzLjA5MTA4IDYuMTI2MzdDMy4wNDI3NiA2LjExMDI2IDMuMDI4NDYgNi4wOTE0OCAzLjAyMTg3IDYuMDgxNzRDMy4wMTEwOSA2LjA2NTgxIDMgNi4wMzc1OSAzIDZDMyA1Ljk2MjQxIDMuMDExMDkgNS45MzQxOSAzLjAyMTg3IDUuOTE4MjZDMy4wMjg0NiA1LjkwODUyIDMuMDQyNzYgNS44ODk3NCAzLjA5MTA4IDUuODczNjNDNC40MDQ4MiA1LjQzNTcyIDUuNDM1NzIgNC40MDQ4MiA1Ljg3MzYzIDMuMDkxMDhaIiBmaWxsPSJibGFjayIvPgo8cGF0aCBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGNsaXAtcnVsZT0iZXZlbm9kZCIgZD0iTTE3LjgzIDkuMDM5NzZDMTYuOTIzNSA2LjMyMDA4IDEzLjA3NjUgNi4zMjAwOCAxMi4xNyA5LjAzOTc2QzExLjY3NzQgMTAuNTE3NyAxMC41MTc3IDExLjY3NzQgOS4wMzk3NiAxMi4xN0M2LjMyMDA4IDEzLjA3NjUgNi4zMjAwOCAxNi45MjM1IDkuMDM5NzYgMTcuODNDMTAuNTE3NyAxOC4zMjI3IDExLjY3NzQgMTkuNDgyMyAxMi4xNyAyMC45NjAyQzEzLjA3NjUgMjMuNjc5OSAxNi45MjM1IDIzLjY3OTkgMTcuODMgMjAuOTYwMkMxOC4zMjI2IDE5LjQ4MjMgMTkuNDgyMyAxOC4zMjI3IDIwLjk2MDIgMTcuODNDMjMuNjc5OSAxNi45MjM1IDIzLjY3OTkgMTMuMDc2NSAyMC45NjAyIDEyLjE3QzE5LjQ4MjMgMTEuNjc3NCAxOC4zMjI3IDEwLjUxNzcgMTcuODMgOS4wMzk3NlpNMTQuMDY3MyA5LjY3MjIyQzE0LjM2NjEgOC43NzU5MyAxNS42MzM5IDguNzc1OTMgMTUuOTMyNyA5LjY3MjIyQzE2LjYyNDQgMTEuNzQ3MyAxOC4yNTI3IDEzLjM3NTYgMjAuMzI3OCAxNC4wNjczQzIxLjIyNDEgMTQuMzY2MSAyMS4yMjQxIDE1LjYzMzkgMjAuMzI3OCAxNS45MzI3QzE4LjI1MjcgMTYuNjI0NCAxNi42MjQ0IDE4LjI1MjcgMTUuOTMyNyAyMC4zMjc4QzE1LjYzMzkgMjEuMjI0MSAxNC4zNjYxIDIxLjIyNDEgMTQuMDY3MyAyMC4zMjc4QzEzLjM3NTYgMTguMjUyNyAxMS43NDczIDE2LjYyNDQgOS42NzIyMiAxNS45MzI3QzguNzc1OTMgMTUuNjMzOSA4Ljc3NTkzIDE0LjM2NjEgOS42NzIyMiAxNC4wNjczQzExLjc0NzMgMTMuMzc1NiAxMy4zNzU2IDExLjc0NzMgMTQuMDY3MyA5LjY3MjIyWiIgZmlsbD0iYmxhY2siLz4KPC9zdmc+");
   --icon-ai-stars-bold: url("data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTQuOTI0OTUgOS4yMjUxNUM0LjU4NjU3IDguMjEwMDEgMy43ODk5OSA3LjQxMzQzIDIuNzc0ODUgNy4wNzUwNUMxLjc0MTcyIDYuNzMwNjcgMS43NDE3MiA1LjI2OTMzIDIuNzc0ODUgNC45MjQ5NUMzLjc4OTk5IDQuNTg2NTcgNC41ODY1NyAzLjc4OTk5IDQuOTI0OTUgMi43NzQ4NUM1LjI2OTMzIDEuNzQxNzIgNi43MzA2NyAxLjc0MTcyIDcuMDc1MDUgMi43NzQ4NUM3LjQxMzQzIDMuNzg5OTkgOC4yMTAwMSA0LjU4NjU3IDkuMjI1MTUgNC45MjQ5NUMxMC4yNTgzIDUuMjY5MzMgMTAuMjU4MyA2LjczMDY3IDkuMjI1MTUgNy4wNzUwNUM4LjIxMDAxIDcuNDEzNDMgNy40MTM0MyA4LjIxMDAxIDcuMDc1MDUgOS4yMjUxNUM2LjczMDY3IDEwLjI1ODMgNS4yNjkzMyAxMC4yNTgzIDQuOTI0OTUgOS4yMjUxNVoiIGZpbGw9ImJsYWNrIi8+CjxwYXRoIGQ9Ik0xMy4xMTg3IDIwLjY0NEMxMi41MjY1IDE4Ljg2NzUgMTEuMTMyNSAxNy40NzM1IDkuMzU1OTkgMTYuODgxM0M3LjU0OCAxNi4yNzg3IDcuNTQ4IDEzLjcyMTMgOS4zNTU5OSAxMy4xMTg3QzExLjEzMjUgMTIuNTI2NSAxMi41MjY1IDExLjEzMjUgMTMuMTE4NyA5LjM1NTk5QzEzLjcyMTMgNy41NDggMTYuMjc4NyA3LjU0OCAxNi44ODEzIDkuMzU1OTlDMTcuNDczNSAxMS4xMzI1IDE4Ljg2NzUgMTIuNTI2NSAyMC42NDQgMTMuMTE4N0MyMi40NTIgMTMuNzIxMyAyMi40NTIgMTYuMjc4NyAyMC42NDQgMTYuODgxM0MxOC44Njc1IDE3LjQ3MzUgMTcuNDczNSAxOC44Njc1IDE2Ljg4MTMgMjAuNjQ0QzE2LjI3ODcgMjIuNDUyIDEzLjcyMTMgMjIuNDUyIDEzLjExODcgMjAuNjQ0WiIgZmlsbD0iYmxhY2siLz4KPC9zdmc+");
+}
+
+/* ── Dark mode (scales) ──
+   Generated from the Figma "Color" variable collection, Dark mode (first pass, 3 Dec 2026).
+   Light values above are the same collection's Light mode. Role tokens come next. */
+[data-theme="dark"] {
+  --color-primary-50: #001633;
+  --color-primary-75: #012657;
+  --color-primary-100: #1D326D;
+  --color-primary-200: #034592;
+  --color-primary-300: #0D5EBA;
+  --color-primary-400: #1671D9;
+  --color-primary-500: #3D89DF;
+  --color-primary-600: #80BBFF;
+  --color-primary-700: #B6D8FF;
+  --color-primary-800: #C6DDF7;
+  --color-primary-900: #E3EFFC;
+  --color-secondary-50: #523300;
+  --color-secondary-75: #664101;
+  --color-secondary-100: #865503;
+  --color-secondary-200: #AD6F07;
+  --color-secondary-300: #CC9933;
+  --color-secondary-400: #F3A218;
+  --color-secondary-500: #F5B546;
+  --color-secondary-600: #F7C164;
+  --color-secondary-700: #F7D394;
+  --color-secondary-800: #FBE2B7;
+  --color-secondary-900: #FEF6E7;
+  --color-success-50: #004617;
+  --color-success-75: #015B20;
+  --color-success-100: #036B26;
+  --color-success-200: #04802E;
+  --color-success-300: #099137;
+  --color-success-400: #0F973D;
+  --color-success-500: #40B869;
+  --color-success-600: #5FC381;
+  --color-success-700: #91D6A8;
+  --color-success-800: #B5E3C4;
+  --color-success-900: #E7F6EC;
+  --color-warning-50: #711E00;
+  --color-warning-75: #8F2802;
+  --color-warning-100: #AD3307;
+  --color-warning-200: #CC400C;
+  --color-warning-300: #EB5017;
+  --color-warning-400: #F56630;
+  --color-warning-500: #F77A4A;
+  --color-warning-600: #FA9874;
+  --color-warning-700: #FCB59A;
+  --color-warning-800: #FCD2C2;
+  --color-warning-900: #FFECE5;
+  --color-error-50: #591000;
+  --color-error-75: #800501;
+  --color-error-100: #9E0A05;
+  --color-error-200: #BA110B;
+  --color-error-300: #CB1A14;
+  --color-error-400: #D42620;
+  --color-error-500: #DD524D;
+  --color-error-600: #E26E6A;
+  --color-error-700: #EB9B98;
+  --color-error-800: #F2BCBA;
+  --color-error-900: #FBEAE9;
+  --color-neutral-50: #0C121D;
+  --color-neutral-75: #0F1624;
+  --color-neutral-100: #1A2436;
+  --color-neutral-200: #253145;
+  --color-neutral-300: #34425A;
+  --color-neutral-400: #5F6B80;
+  --color-neutral-500: #98A2B3;
+  --color-neutral-600: #B4BCC9;
+  --color-neutral-700: #D0D5DD;
+  --color-neutral-800: #E4E7EC;
+  --color-neutral-900: #F0F2F5;
+  --color-neutral-white: #131B2A;
+  --color-neutral-black: #FFFFFF;
+  /* Role tokens: explicit dark values (Figma Role/ and Effect/ Dark mode) */
+  --color-brand-fill: #1671D9;
+  --color-brand-fill-hover: #0D5EBA;
+  --color-brand-fill-pressed: #034592;
+  --color-on-brand: #FFFFFF;
+  --color-inverse-surface: #253145;
+  --color-inverse-surface-raised: #34425A;
+  --color-badge-orange-filled: #865503;
+  --color-badge-success-filled: #04802E;
+  --color-badge-warning-filled: #CC400C;
+  --color-badge-error-filled: #D42620;
+  --color-badge-neutral-filled: #475367;
+  --color-badge-disabled-filled: #5F6B80;
+  --logo-surface: #FFFFFF;
+  --logo-padding: 5px 12px;
+  --logo-radius: var(--radius-8, 8px);
+  --logo-shadow: var(--shadow-soft-xxsm, 0px 1.5px 4px -1px rgba(16, 25, 40, 0.07));
+  --color-focus-ring: rgba(22, 113, 217, 0.24);
+  --color-chart-series-purple: #9B5CC8;   /* lifted: #6C299E is under 3:1 on dark surfaces */
+  --color-chart-navy: #80BBFF;            /* #022859 disappears on dark surfaces */
+  --shadow-focus: 0px 0px 0px 4px #B6D8FF, 0px 0px 0px 2px #131B2A;
+  --shadow-sidebar-contrast: 0px 0px 220px -35px rgba(223, 174, 77, 0.12);
+  /* Aliases re-declared so they resolve against the dark scales wherever data-theme is set */
+  --shadow-lg: var(--shadow-normal-lg);
+  --shadow-xl: var(--shadow-normal-xl);
+  --color-primary-default: var(--color-primary-600);
+  --color-primary-hover: var(--color-primary-800);
+  --color-destructive-dark: var(--color-error-700);
+  --color-grey-focused: var(--color-neutral-900);
+  --color-grey-default: var(--color-neutral-500);
+  --color-grey-deactivated: var(--color-neutral-300);
+  --color-grey-hover: var(--color-primary-default);
+  --color-secondary-text: var(--color-neutral-600);
+  --color-secondary-hover-bg: var(--color-neutral-50);
+  --font-size-sm: var(--font-size-p-sm);
+  --font-size-xs: var(--font-size-p-xs);
+  --spacing-gap-10: var(--spacing-10);
+  color-scheme: dark;
+}
+
+/* ── Light pin ──
+   Surfaces that are dark by design, and the onboarding/auth screens (no dark mode),
+   keep today's values in both modes.
+   Figma: these variants have the Color collection set to Light explicitly.
+   Add [data-theme="light"] to any element to pin it the same way. */
+[data-theme="light"],
+[data-theme="dark"] :is(.fmdqui-sidebar--theme-blue, .fmdqui-sidebar--theme-dark-blue, .fmdqui-sidebar--theme-dark-grey, .fmdqui-scrollbar--theme-dark, .fmdqui-auth-page) {
+  --color-primary-50: #E3EFFC;
+  --color-primary-75: #C6DDF7;
+  --color-primary-100: #B6D8FF;
+  --color-primary-200: #80BBFF;
+  --color-primary-300: #3D89DF;
+  --color-primary-400: #1671D9;
+  --color-primary-500: #0D5EBA;
+  --color-primary-600: #034592;
+  --color-primary-700: #1D326D;
+  --color-primary-800: #012657;
+  --color-primary-900: #001633;
+  --color-secondary-50: #FEF6E7;
+  --color-secondary-75: #FBE2B7;
+  --color-secondary-100: #F7D394;
+  --color-secondary-200: #F7C164;
+  --color-secondary-300: #F5B546;
+  --color-secondary-400: #F3A218;
+  --color-secondary-500: #CC9933;
+  --color-secondary-600: #AD6F07;
+  --color-secondary-700: #865503;
+  --color-secondary-800: #664101;
+  --color-secondary-900: #523300;
+  --color-success-50: #E7F6EC;
+  --color-success-75: #B5E3C4;
+  --color-success-100: #91D6A8;
+  --color-success-200: #5FC381;
+  --color-success-300: #40B869;
+  --color-success-400: #0F973D;
+  --color-success-500: #099137;
+  --color-success-600: #04802E;
+  --color-success-700: #036B26;
+  --color-success-800: #015B20;
+  --color-success-900: #004617;
+  --color-warning-50: #FFECE5;
+  --color-warning-75: #FCD2C2;
+  --color-warning-100: #FCB59A;
+  --color-warning-200: #FA9874;
+  --color-warning-300: #F77A4A;
+  --color-warning-400: #F56630;
+  --color-warning-500: #EB5017;
+  --color-warning-600: #CC400C;
+  --color-warning-700: #AD3307;
+  --color-warning-800: #8F2802;
+  --color-warning-900: #711E00;
+  --color-error-50: #FBEAE9;
+  --color-error-75: #F2BCBA;
+  --color-error-100: #EB9B98;
+  --color-error-200: #E26E6A;
+  --color-error-300: #DD524D;
+  --color-error-400: #D42620;
+  --color-error-500: #CB1A14;
+  --color-error-600: #BA110B;
+  --color-error-700: #9E0A05;
+  --color-error-800: #800501;
+  --color-error-900: #591000;
+  --color-neutral-50: #F9FAFB;
+  --color-neutral-75: #F7F9FC;
+  --color-neutral-100: #F0F2F5;
+  --color-neutral-200: #E4E7EC;
+  --color-neutral-300: #D0D5DD;
+  --color-neutral-400: #98A2B3;
+  --color-neutral-500: #667185;
+  --color-neutral-600: #475367;
+  --color-neutral-700: #344054;
+  --color-neutral-800: #1D2739;
+  --color-neutral-900: #101928;
+  --color-neutral-white: #FFFFFF;
+  --color-neutral-black: #000000;
+  --color-brand-fill: var(--color-primary-700);
+  --color-brand-fill-hover: var(--color-primary-800);
+  --color-brand-fill-pressed: var(--color-primary-900);
+  --color-inverse-surface: var(--color-primary-900);
+  --color-inverse-surface-raised: var(--color-primary-800);
+  --color-focus-ring: #E7E8F1;
+  --shadow-lg: var(--shadow-normal-lg);
+  --shadow-xl: var(--shadow-normal-xl);
+  --color-primary-default: var(--color-primary-600);
+  --color-primary-hover: var(--color-primary-800);
+  --color-destructive-dark: var(--color-error-700);
+  --color-grey-focused: var(--color-neutral-900);
+  --color-grey-default: var(--color-neutral-500);
+  --color-grey-deactivated: var(--color-neutral-300);
+  --color-grey-hover: var(--color-primary-default);
+  --color-secondary-text: var(--color-neutral-600);
+  --color-secondary-hover-bg: var(--color-neutral-50);
+  --font-size-sm: var(--font-size-p-sm);
+  --font-size-xs: var(--font-size-p-xs);
+  --spacing-gap-10: var(--spacing-10);
+  --logo-surface: transparent;
+  --logo-padding: 0px;
+  --logo-radius: 0px;
+  --logo-shadow: none;
+  --color-badge-orange-filled: var(--color-secondary-700);
+  --color-badge-success-filled: var(--color-success-600);
+  --color-badge-warning-filled: var(--color-warning-600);
+  --color-badge-error-filled: var(--color-error-400);
+  --color-badge-neutral-filled: var(--color-neutral-900);
+  --color-badge-disabled-filled: var(--color-neutral-400);
+  color-scheme: light;
 }
 
 /* ── Base Icon Utility CSS ── */
@@ -311,4 +577,39 @@ body {
   font-family: var(--font-family-primary);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+/* ── Colour mode switch animation ──
+   setColorMode() (src/foundations/theme.ts) wraps the data-theme change in a View
+   Transition, so the whole page crossfades at once instead of components changing
+   at different speeds. Browsers without View Transitions get the fallback class. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 280ms;
+  animation-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* During the crossfade, component transitions are paused so they don't replay underneath */
+html.fmdq-theme-instant,
+html.fmdq-theme-instant *,
+html.fmdq-theme-instant *::before,
+html.fmdq-theme-instant *::after {
+  transition: none !important;
+}
+
+html.fmdq-theme-transitioning,
+html.fmdq-theme-transitioning *,
+html.fmdq-theme-transitioning *::before,
+html.fmdq-theme-transitioning *::after {
+  transition-property: background-color, color, border-color, fill, stroke, box-shadow, outline-color !important;
+  transition-duration: 280ms !important;
+  transition-timing-function: cubic-bezier(0.2, 0, 0, 1) !important;
+  transition-delay: 0s !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
 }

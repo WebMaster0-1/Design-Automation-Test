@@ -130,7 +130,7 @@
 
 .fmdqui-alert--error .fmdqui-alert__icon-badge {
   background-color: var(--color-error-50, #FBEAE9);
-  border-color: #F2BCBA;
+  border-color: var(--color-error-75, #F2BCBA);
   color: var(--color-destructive-default, #CB1A14);
 }
 
@@ -224,13 +224,13 @@
 }
 
 .fmdqui-alert__btn--primary {
-  background-color: var(--color-fmdq-blue, #1D326D);
-  color: var(--color-neutral-white, #FFFFFF);
+  background-color: var(--color-brand-fill);
+  color: var(--color-on-brand);
   border: 1px solid transparent;
 }
 
 .fmdqui-alert__btn--primary:hover {
-  background-color: var(--color-primary-800, #012657);
+  background-color: var(--color-inverse-surface-raised);
 }
 
 .fmdqui-alert__btn--secondary {

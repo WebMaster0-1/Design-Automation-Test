@@ -1,5 +1,7 @@
 import React, { createContext, useContext, useState, useEffect, useRef, useCallback, forwardRef } from 'react';
 import type { ReactNode } from 'react';
+import { flushSync } from 'react-dom';
+import { setColorMode } from '../../foundations/theme';
 import './Sidebar.css';
 import { Icon } from '../../foundations/icons';
 import { Badge } from '../../elements/Badge';
@@ -13,6 +15,7 @@ import {
   type SearchResultItem,
   type SearchResultGroup,
 } from '../SearchResults';
+import { Toggle } from '../../elements/FormControl';
 
 // ─── Types & Context ──────────────────────────────────────────────────────────
 
@@ -505,9 +508,14 @@ export interface SidebarAccountMenuItem {
   label?: string;
   icon?: string;
   iconVariant?: 'linear' | 'bold';
-  type?: 'item' | 'divider';
+  /** 'toggle' renders a Switch on the right and keeps the menu open (Figma: "Dark mode · off/on" rows). */
+  type?: 'item' | 'divider' | 'toggle';
   destructive?: boolean;
 }
+
+/** Reads the current colour mode from <html data-theme>. */
+const readDarkMode = () =>
+  typeof document !== 'undefined' && document.documentElement.getAttribute('data-theme') === 'dark';
 
 export interface SidebarAccountMenuProps {
   isOpen: boolean;
@@ -523,6 +531,10 @@ export interface SidebarAccountMenuProps {
   hasBackdrop?: boolean;
   lastSignedInText?: string;
   onItemClick?: (key: string) => void;
+  /** Controlled dark mode state for the "Dark mode" toggle row. Omit to let the menu read and set <html data-theme>. */
+  darkMode?: boolean;
+  /** Called when the "Dark mode" row is toggled (e.g. to save the preference). The menu always switches <html data-theme> itself, with a crossfade. */
+  onDarkModeChange?: (dark: boolean) => void;
   className?: string;
 }
 
@@ -530,6 +542,7 @@ const DEFAULT_ACCOUNT_MENU_ITEMS: SidebarAccountMenuItem[] = [
   { key: 'settings', label: 'Account settings', icon: 'user-circle', iconVariant: 'bold' },
   { key: 'security', label: 'Security', icon: 'shield-tick', iconVariant: 'bold' },
   { key: 'notifications', label: 'Notification preferences', icon: 'bell', iconVariant: 'bold' },
+  { key: 'dark-mode', label: 'Dark mode', icon: 'moon', iconVariant: 'bold', type: 'toggle' },
   { key: 'divider-1', type: 'divider' },
   { key: 'guide', label: 'Submission guide', icon: 'book', iconVariant: 'bold' },
   { key: 'support', label: 'Contact support', icon: 'mail', iconVariant: 'bold' },
@@ -550,8 +563,25 @@ export const SidebarAccountMenu: React.FC<SidebarAccountMenuProps> = ({
   hasBackdrop = true,
   lastSignedInText = 'Last signed in 26 Oct 2026, 08:12 · Lagos',
   onItemClick,
+  darkMode,
+  onDarkModeChange,
   className = '',
 }) => {
+  const [internalDark, setInternalDark] = useState(readDarkMode);
+  const isDark = darkMode ?? internalDark;
+  const toggleDark = () => {
+    const next = !isDark;
+    // One crossfade for the whole page; the switch knob and any consumer state
+    // update inside the same transition so nothing flickers.
+    setColorMode(next ? 'dark' : 'light', {
+      onUpdate: () =>
+        flushSync(() => {
+          if (darkMode === undefined) setInternalDark(next);
+          onDarkModeChange?.(next);
+        }),
+    });
+  };
+
   if (!isOpen) return null;
 
   return (
@@ -596,6 +626,37 @@ export const SidebarAccountMenu: React.FC<SidebarAccountMenuProps> = ({
                   className="fmdqui-sidebar-account-menu__divider"
                   role="separator"
                 />
+              );
+            }
+
+            if (item.type === 'toggle') {
+              return (
+                <button
+                  key={item.key}
+                  type="button"
+                  className="fmdqui-sidebar-account-menu__item fmdqui-sidebar-account-menu__item--toggle"
+                  onClick={() => {
+                    toggleDark();
+                    onItemClick?.(item.key);
+                  }}
+                  role="menuitemcheckbox"
+                  aria-checked={isDark}
+                >
+                  <span className="fmdqui-sidebar-account-menu__item-left">
+                    {item.icon && (
+                      <Icon
+                        name={item.icon}
+                        variant={item.iconVariant ?? 'bold'}
+                        size="20px"
+                        color="var(--color-primary-700, #1D326D)"
+                      />
+                    )}
+                    <span className="fmdqui-sidebar-account-menu__item-label">
+                      {item.label}
+                    </span>
+                  </span>
+                  <Toggle type="Switch" active={isDark} readOnly tabIndex={-1} aria-hidden="true" />
+                </button>
               );
             }
 

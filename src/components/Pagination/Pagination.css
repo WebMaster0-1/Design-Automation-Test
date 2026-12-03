@@ -307,20 +307,20 @@
 /* Filled Brand Style (#002657 / --color-primary-800) */
 .fmdqui-nav-ctrl--filled-brand.fmdqui-nav-ctrl--single,
 .fmdqui-nav-ctrl--filled-brand.fmdqui-nav-ctrl--button {
-  background-color: var(--color-primary-800, #012657);
+  background-color: var(--color-inverse-surface-raised);
   border: 1px solid transparent;
-  color: var(--color-neutral-white, #FFFFFF);
+  color: var(--color-on-brand);
 }
 
 .fmdqui-nav-ctrl--filled-brand.fmdqui-nav-ctrl--single:hover:not(:disabled),
 .fmdqui-nav-ctrl--filled-brand.fmdqui-nav-ctrl--button:hover:not(:disabled) {
-  background-color: var(--color-primary-900, #001633);
+  background-color: var(--color-inverse-surface);
 }
 
 .fmdqui-nav-ctrl--filled-brand.fmdqui-nav-ctrl--grouped {
-  background-color: var(--color-primary-800, #012657);
+  background-color: var(--color-inverse-surface-raised);
   border: 1px solid transparent;
-  color: var(--color-neutral-white, #FFFFFF);
+  color: var(--color-on-brand);
 }
 
 .fmdqui-nav-ctrl--filled-brand .fmdqui-nav-ctrl__divider {

@@ -65,16 +65,16 @@
 
 /* Primary */
 .fmdqui-button--primary {
-    background-color: var(--color-fmdq-blue);
-    color: var(--color-neutral-white);
+    background-color: var(--color-brand-fill);
+    color: var(--color-on-brand);
 }
 .fmdqui-button--primary:hover:not(:disabled),
 .fmdqui-button--primary.fmdqui-button--state-hover {
-    background-color: var(--color-primary-hover);
+    background-color: var(--color-brand-fill-hover);
 }
 .fmdqui-button--primary:focus-visible,
 .fmdqui-button--primary.fmdqui-button--state-focused {
-    background-color: var(--color-primary-900);
+    background-color: var(--color-brand-fill-pressed);
     box-shadow: var(--shadow-glow-primary);
 }
 .fmdqui-button--primary:disabled,
